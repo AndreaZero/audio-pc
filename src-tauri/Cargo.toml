@@ -1,0 +1,29 @@
+[package]
+name = "audio-pc"
+version = "1.1.0"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+mp3lame-sys = "=0.2.0"
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "=2.12.7", default-features = false, features = ["wry", "compression", "protocol-asset"] }
+tempfile = "3"
+wasapi = "=0.28.0"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Performance",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = "s"
+strip = true

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio PC</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="app-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>Audio PC</h1>
+    </header>
+
+    <nav class="tabs" aria-label="Sezioni">
+      <button type="button" data-view="capture" aria-current="page">Registra</button>
+      <button type="button" data-view="history">Cronologia</button>
+      <button type="button" data-view="settings">Impostazioni</button>
+    </nav>
+
+    <div id="view-capture" class="view">
+    <section class="record-panel" aria-label="Registrazione">
+      <div class="record-readout">
+        <p id="phase" role="status"><span class="status-dot"></span><span id="phase-label">Pronto</span></p>
+        <p id="timer" aria-label="Tempo di registrazione">00:00</p>
+      </div>
+      <button id="record" type="button" disabled><span class="record-symbol" aria-hidden="true"></span><span id="record-label">REC</span></button>
+    </section>
+
+    <div class="settings">
+      <div class="setting-heading">
+        <span id="mode-label">Sorgenti</span>
+        <button id="refresh" type="button" class="text-button">Aggiorna</button>
+      </div>
+      <div class="formats sources" role="radiogroup" aria-labelledby="mode-label">
+        <label><input type="radio" name="mode" value="system" checked><span>Audio PC</span></label>
+        <label><input type="radio" name="mode" value="microphone"><span>Microfono</span></label>
+        <label><input type="radio" name="mode" value="both"><span>PC + microfono</span></label>
+      </div>
+      <div id="output-control" class="device-control">
+        <label for="output">Uscita audio</label>
+        <select id="output" disabled><option>Ricerca uscite audio…</option></select>
+      </div>
+      <div id="microphone-control" class="device-control" hidden>
+        <label for="microphone">Microfono</label>
+        <select id="microphone" disabled><option>Ricerca microfoni…</option></select>
+      </div>
+      <div class="format-row">
+        <span id="format-label">Formato</span>
+        <div class="formats" role="radiogroup" aria-labelledby="format-label">
+          <label><input type="radio" name="format" value="wav"><span>WAV</span></label>
+          <label><input type="radio" name="format" value="mp3" checked><span>MP3</span></label>
+        </div>
+      </div>
+    </div>
+
+    <section class="destination" aria-labelledby="destination-label">
+      <div class="destination-heading">
+        <h2 id="destination-label">Cartella di salvataggio</h2>
+        <button id="show-settings" type="button" class="text-button">Cambia</button>
+      </div>
+      <button id="open" class="location" type="button" aria-label="Apri cartella di salvataggio">
+        <span class="folder-icon" aria-hidden="true"></span>
+        <span id="folder">…</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </button>
+    </section>
+    </div>
+
+    <section id="view-history" class="view" aria-label="Cronologia delle registrazioni" hidden>
+      <div class="history-heading">
+        <h2>Registrazioni</h2>
+        <input id="history-search" type="search" placeholder="Cerca" aria-label="Cerca nelle registrazioni">
+      </div>
+      <section id="player-panel" class="player-panel" aria-label="Player" hidden>
+        <p id="player-title"></p>
+        <audio id="player" aria-label="Riproduzione registrazione" controls preload="metadata"></audio>
+        <div class="actions player-actions">
+          <button type="button" id="player-folder" class="text-button">Apri cartella</button>
+          <button type="button" id="remove-recording" class="text-button">Rimuovi dalla cronologia</button>
+        </div>
+      </section>
+      <p id="history-empty">Le registrazioni salvate compariranno qui.</p>
+      <ul id="history-list" class="history-list"></ul>
+      <button type="button" id="history-more" class="text-button" hidden>Mostra altre</button>
+    </section>
+
+    <section id="view-settings" class="view" aria-label="Impostazioni" hidden>
+      <section class="settings-panel" aria-labelledby="folder-setting">
+        <h2 id="folder-setting">Cartella predefinita di salvataggio</h2>
+        <p id="settings-folder"></p>
+        <div class="actions">
+          <button id="choose" type="button" class="secondary-button">Cambia cartella</button>
+          <button id="reset-folder" type="button" class="text-button">Ripristina predefinita</button>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p id="message" aria-live="polite"></p>
+      <button type="button" id="show-history" class="text-button" hidden>Ascolta</button>
+    </footer>
+  </main>
+</body>
+</html>
